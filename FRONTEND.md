@@ -1,22 +1,23 @@
 # Frontend and Spring Boot API
 
 The frontend is a set of static HTML, CSS, and JavaScript files. The Spring Boot API remains
-separate under `backend/`; this integration does not modify backend code.
+separate under `backend/`. The frontend defaults to the deployed Railway API configured in
+`api-config.js`; serving the frontend locally does not start or select a local backend.
 
-## Run locally
+## Run the frontend locally against Railway
 
-1. Start the backend from `backend/` using its demo profile:
+1. Serve this repository root over HTTP with VS Code Live Server or another static-file server.
+   For example, run `python -m http.server 5500` from the repository root.
+2. Open `http://localhost:5500/index.html` (not a `file://` URL).
+3. In Railway, make sure the backend service's `CORS_ORIGINS` variable includes
+   `http://localhost:5500` and the exact origin hosting the deployed frontend, separated by
+   commas. Include the scheme and any port. The production backend requires this setting; if an
+   origin is missing, browsers will block frontend API requests even when the API is reachable.
+4. Use a test account when registering or signing in locally: requests go to the deployed API and
+   create or access data in its database.
 
-   ```powershell
-   .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=demo"
-   ```
-
-2. Serve this repository root over HTTP with VS Code Live Server or another static-file server.
-   Open `index.html` from that server, not with a `file://` URL.
-
-The frontend defaults to `http://localhost:8080`. To use a deployed API, change the
-`window.QUIZORA_API_BASE_URL` value in `api-config.js` to the API's HTTPS base URL. The API's
-`CORS_ORIGINS` must also allow the exact frontend origin.
+The API base URL can be overridden by setting `window.QUIZORA_API_BASE_URL` before `api.js` loads.
+The current `api-config.js` value is the default for both local and deployed frontend use.
 
 ## Connected API flows
 
